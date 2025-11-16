@@ -1,3 +1,5 @@
+import { tmpdir } from "node:os";
+import path from "node:path";
 import { stripAnsi } from "@cloudflare/cli";
 import { spawn } from "cross-spawn";
 import treeKill from "tree-kill";
@@ -115,10 +117,10 @@ export const testEnv = {
 	...process.env,
 	// The following env vars are set to ensure that package managers
 	// do not use the same global cache and accidentally hit race conditions.
-	YARN_CACHE_FOLDER: "./.yarn/cache",
+	YARN_CACHE_FOLDER: path.resolve(tmpdir(), "./.yarn/cache"),
 	YARN_ENABLE_GLOBAL_CACHE: "false",
-	PNPM_HOME: "./.pnpm",
-	npm_config_cache: "./.npm/cache",
+	PNPM_HOME: path.resolve(tmpdir(), "./.pnpm"),
+	npm_config_cache: path.resolve(tmpdir(), "./.npm/cache"),
 	// unset the VITEST env variable as this causes e2e issues with some frameworks
 	VITEST: undefined,
 };
