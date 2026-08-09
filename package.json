@@ -48,7 +48,7 @@
 		"oxlint": "^1.56.0",
 		"oxlint-tsgolint": "^0.17.0",
 		"tree-kill": "^1.2.2",
-		"turbo": "^2.7.2",
+		"turbo": "^2.9.14",
 		"typescript": "catalog:default",
 		"vite": "catalog:default",
 		"vitest": "catalog:default"
