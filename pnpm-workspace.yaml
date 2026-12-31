@@ -56,3 +56,4 @@ catalogs:
     # However, some packages (pages-shared, workers-shared, etc...) need to be tested using vitest-pool-workers but are themselves
     # ultimately included in vitest-pool-workers (through Wrangler), causing a circular dependency.
     "@cloudflare/vitest-pool-workers": "^0.10.0"
+trustLockfile: true
